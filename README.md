@@ -4,6 +4,17 @@
 
 > **License: source-available, not open source.** © 2026 Dovatech LLC. Current releases are licensed under the [Functional Source License (FSL-1.1-MIT)](https://github.com/steph-dove/klaussy-agents/blob/main/LICENSE). You can use and modify it for your own work, but copying it into a commercial product or service that competes with klaussy, or offers the same functionality, is not permitted and is copyright infringement. For a commercial license, email stephanie@klaussy.com.
 
+> [!WARNING]
+> **Klaussy is now Maussian, and `klaussy-agents` is now [`mauss`](https://pypi.org/project/mauss/) on PyPI.** Same tool, new name. `klaussy-agents` 0.47.0 is its last release. Switch over by uninstalling the old package first, since both names ship the same files and installing over the old one breaks it:
+>
+> ```bash
+> pipx uninstall klaussy-agents
+> pipx install mauss
+> klaussy --version
+> ```
+>
+> `mauss` installs `mauss` and `maus`, and keeps the `klaussy`, `klaussy-hook` and `klaussy-mcp` commands, so hooks and skills already in your repos keep working. Use whichever tool installed it: with uv it's `uv tool uninstall klaussy-agents` then `uv tool install mauss`, and with pip it's `pip uninstall -y klaussy-agents` then `pip install mauss`. `pipx list --short` and `uv tool list` show which you have: `mauss` without `klaussy-agents` means you're done. Using Maussian Desktop (formerly Klaussy Desktop)? Swap `klaussy-repo-conventions` for `maussian-repo-conventions` the same way.
+
 [![PyPI version](https://img.shields.io/pypi/v/klaussy-agents.svg)](https://pypi.org/project/klaussy-agents/)
 [![PyPI downloads](https://static.pepy.tech/personalized-badge/klaussy-agents?period=total&units=international_system&left_color=grey&right_color=blue&left_text=downloads)](https://pepy.tech/project/klaussy-agents)
 [![License: FSL-1.1-MIT](https://img.shields.io/badge/License-FSL--1.1--MIT-blue.svg)](LICENSE)
@@ -20,7 +31,7 @@ Designed by an ex-GitHub, ex-Twitch, and ex-Microsoft App Center engineer, `klau
 ## Try it out
 
 ```bash
-pip install klaussy-agents
+pipx install mauss
 cd your-repo
 klaussy init
 ```
@@ -55,7 +66,7 @@ Then run `/klaussy-init` in your repo. `--agent` also takes `cursor`, `codex`,
 **Or drive the CLI yourself:**
 
 ```bash
-pip install klaussy-agents
+pip install mauss
 cd your-repo
 klaussy init
 ```
@@ -201,19 +212,19 @@ Kimi's hooks live in the **user's** global config, so the command can't hardcode
 
 ### As a CLI
 ```bash
-pip install klaussy-agents
+pip install mauss
 klaussy init
 ```
 
 ### Updating
 
-Upgrade the package with whatever installed it. The PyPI name is `klaussy-agents`; `klaussy` is just the command.
+Upgrade the package with whatever installed it. The PyPI name is `mauss` (formerly `klaussy-agents`); `klaussy` is just the command.
 
 ```bash
-pipx upgrade klaussy-agents                 # installed with pipx
-uv tool upgrade klaussy-agents              # installed with uv
-pip install --upgrade klaussy-agents        # installed with pip
-klaussy --version                           # check it took
+pipx upgrade mauss                        # installed with pipx
+uv tool upgrade mauss                     # installed with uv
+pip install --upgrade mauss               # installed with pip
+klaussy --version                         # check it took
 ```
 
 Then refresh each repo so it picks up the new skills and prompts:
@@ -281,7 +292,7 @@ commands, so `klaussy init` generates them rather than copying them in.
 ```
 This brings the `klaussy-init` and `klaussy-update` skills plus the MCP server.
 The plugin doesn't need klaussy installed first. Its server starts through a launcher
-that uses your existing install if there is one, and otherwise pulls `klaussy-agents[mcp]`
+that uses your existing install if there is one, and otherwise pulls `mauss[mcp]`
 through `uvx` or `pipx`. The launcher runs under `python3`, which python.org's Windows
 installs call `python`, so on those, install klaussy directly.
 
@@ -291,7 +302,7 @@ bare package. A plain install puts `klaussy-mcp` on PATH but leaves out what it
 imports, and the client reports the crash only as a closed connection:
 
 ```bash
-pip install 'klaussy-agents[mcp]'
+pip install 'mauss[mcp]'
 ```
 
 Then add to your project's `.mcp.json`:
@@ -313,7 +324,7 @@ package on first use:
   "mcpServers": {
     "klaussy": {
       "command": "uvx",
-      "args": ["--from", "klaussy-agents[mcp]", "klaussy-mcp"],
+      "args": ["--from", "mauss[mcp]", "klaussy-mcp"],
       "env": { "PYTHONUNBUFFERED": "1" }
     }
   }
@@ -335,7 +346,7 @@ into those and they usually hold your own entries too. Anything klaussy can't
 prove it wrote is reported and left alone. Conventions docs (`CLAUDE.md`,
 `GEMINI.md`, `AGENTS.md`, `CONVENTIONS.md`) stay by default since people hand-edit
 them. `--all` removes those too and returns the repo to how it was before klaussy.
-The package stays installed either way. `pipx uninstall klaussy-agents` removes that.
+The package stays installed either way. `pipx uninstall mauss` removes that.
 
 There's a `/klaussy-uninstall` skill that runs the whole thing, including the
 preview and the optional package removal.
@@ -354,7 +365,7 @@ toolkit.init(repo=".", agents=["claude", "cursor"])
 - Python 3.10+
 - `klaussy-repo-conventions >= 1.9.2`
 - Claude Code CLI (optional, for `--init` enrichment)
-- `mcp` (optional, for the MCP server, via the `klaussy-agents[mcp]` extra)
+- `mcp` (optional, for the MCP server, via the `mauss[mcp]` extra)
 
 ---
 
