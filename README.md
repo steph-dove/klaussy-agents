@@ -13,7 +13,7 @@
 > klaussy --version
 > ```
 >
-> `mauss` installs `mauss` and `maus`, and keeps the `klaussy`, `klaussy-hook` and `klaussy-mcp` commands, so hooks and skills already in your repos keep working. Installed with pip? Use `pip uninstall -y klaussy-agents` and then `pip install mauss`. Using Maussian Desktop (formerly Klaussy Desktop)? Swap `klaussy-repo-conventions` for `maussian-repo-conventions` the same way.
+> `mauss` installs `mauss` and `maus`, and keeps the `klaussy`, `klaussy-hook` and `klaussy-mcp` commands, so hooks and skills already in your repos keep working. Use whichever tool installed it: with uv it's `uv tool uninstall klaussy-agents` then `uv tool install mauss`, and with pip it's `pip uninstall -y klaussy-agents` then `pip install mauss`. `pipx list --short` and `uv tool list` show which you have: `mauss` without `klaussy-agents` means you're done. Using Maussian Desktop (formerly Klaussy Desktop)? Swap `klaussy-repo-conventions` for `maussian-repo-conventions` the same way.
 
 [![PyPI version](https://img.shields.io/pypi/v/klaussy-agents.svg)](https://pypi.org/project/klaussy-agents/)
 [![PyPI downloads](https://static.pepy.tech/personalized-badge/klaussy-agents?period=total&units=international_system&left_color=grey&right_color=blue&left_text=downloads)](https://pepy.tech/project/klaussy-agents)
